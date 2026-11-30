@@ -183,7 +183,7 @@ const AGENDA=[
 {t:"~19:00",n:"Llegada a Madrid",x:"Directos al Airbnb a dejar el equipaje."},
 {t:"~19:30",n:"Airbnb",x:"Calle de los Algodonales, 2. Instalarse y prepararse para la noche.",q:"Calle de los Algodonales 2, Madrid"},
 {t:"~20:30",n:"Salida del Airbnb",x:"Todos listos y con el DNI en el bolsillo."},
-{t:"~20:45",n:"Tomar algo",x:"Castellana 113 Lounge & Bar. Algo rápido, sin alargarse.",q:"Castellana 113 Lounge & Bar Madrid"},
+{t:"~20:45",n:"Tomar algo",x:"Cafetería El Espinar, en Cuzco. Algo rápido, sin alargarse.",q:"Cafetería El Espinar Cuzco Madrid"},
 {t:"~21:30",n:"Bingo Canoe",x:"Paseo de la Castellana, 93. A financiar el finde, con presupuesto cerrado antes de entrar.",q:"Bingo Canoe Paseo de la Castellana 93 Madrid"},
 {t:"~22:15",n:"Cena en el Bernabéu Market",x:"Puerta 54. Sin reserva: que alguien vaya por delante a coger mesa y pedid antes de las 23:00.",q:"Bernabéu Market Madrid"},
 {t:"~23:45",n:"The Irish Rover",x:"Avenida de Brasil. Fiesta hasta el cierre.",q:"The Irish Rover Avenida de Brasil Madrid"}
@@ -193,7 +193,7 @@ const AGENDA=[
 {t:"~16:30",n:"Arranca el 12 Pubs of Madrid",x:"Bares, ruta y cartas en la pestaña 12 Pubs, que se desbloquea el 17 de diciembre."},
 {t:"~22:00",n:"Cena",x:"Mesa reservada. Fin de la ruta."}
 ]}];
-const LLEVAR=["DNI para el bingo (todos).","Jersey o gorro navideño para el sábado.","Batería externa para el móvil.","Algo de efectivo para el bingo."];
+const LLEVAR=["DNI para el bingo (todos).","Jersey o gorro navideño para el sábado.","Algo de efectivo para el bingo."];
 function agenda(){
   let h=`<p class="note">Las horas son aproximadas.</p>`;
   h+=AGENDA.map(d=>`<section class="day"><h2 class="display">${esc(d.d)}</h2><p class="note">${esc(d.s)}</p><ol class="tl">${d.i.map(i=>`<li><span class="tm">${esc(i.t)}</span><div><h3>${esc(i.n)}</h3><p>${esc(i.x)}</p>${i.q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.q)}" target="_blank" rel="noopener">Cómo llegar</a>`:""}</div></li>`).join("")}</ol></section>`).join("");
