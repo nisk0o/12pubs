@@ -80,6 +80,23 @@ select,input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--l
 .kind{font-size:.82rem;color:var(--gold2);font-weight:700;letter-spacing:.04em}
 .back .btn{background:var(--red2);border-color:var(--red2);color:#fff}
 .stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid var(--red);color:var(--red);padding:2px 16px;font:700 2.2rem "Cormorant Garamond",serif;letter-spacing:.08em;opacity:.8;pointer-events:none;background:rgba(248,240,220,.85)}
+.lockbox{text-align:center;padding:26px 16px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.cd div{padding:14px 4px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3)}
+.cd b{display:block;font:700 2.4rem/1 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.cd span{font-size:.8rem;color:var(--mut)}
+#snav{margin:-8px 0 20px;border-radius:14px}
+#snav:empty{display:none}
+#snav button{padding:8px 6px;font-size:.88rem}
+#snav button.on{background:rgba(217,178,95,.18);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.day h2{margin:22px 0 0;font-size:2rem;color:var(--gold)}
+.tl{list-style:none;margin:14px 0 8px;padding:0 0 0 16px;border-left:1px solid var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:62px 1fr;gap:10px;padding:0 0 22px 4px}
+.tl li::before{content:"";position:absolute;left:-21px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--pine)}
+.tm{font:700 1.15rem/1.5 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.tl h3{margin:0;font:700 1.3rem/1.3 "Cormorant Garamond",Georgia,serif}
+.tl p{margin:2px 0 4px;color:#e8dcc0;font-size:.93rem}
+.tl a{color:var(--gold);font-size:.88rem;font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:.82rem;margin-top:30px}
 @media (prefers-reduced-motion:reduce){.lights i{animation:none}.in,.prog i{transition:none}header{animation:none}}
 </style>
@@ -95,6 +112,7 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;margin-top:30px}
 <span class="ribbon">Sábado 19 de diciembre de 2026</span>
 </header>
 <nav id="nav" aria-label="Secciones"></nav>
+<nav id="snav" aria-label="Secciones del 12 Pubs"></nav>
 <section id="v"></section>
 <footer>Viniciers · 12 Pubs of Madrid · Navidad 2026</footer>
 </main>
@@ -148,13 +166,39 @@ const rng=a=>()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul
 const shuf=(n,r)=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const PM=shuf(MIS.length,rng(SEED)),PC=shuf(COM.length,rng(SEED+1));
 /* ===== estado ===== */
-let tab="bares",flipped={},visit=ld("vini-visit",[]),sess=ld("vini-sess",null);
+let tab="agenda",sub="bares",flipped={},visit=ld("vini-visit",[]),sess=ld("vini-sess",null);
 const usedKey=u=>"vini-used-"+u;
 /* ===== vistas ===== */
 function nav(){
-  const t=[["bares","Bares"],["ruta","Ruta"],["cartas","Cartas"]];
+  const open=!isLocked();
+  const t=[["agenda","Agenda"],["pubs",open?"12 Pubs":"12 Pubs · 17 dic"]];
   $("#nav").innerHTML=t.map(x=>`<button class="${tab===x[0]?"on":""}" data-t="${x[0]}">${x[1]}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+  const s=[["bares","Bares"],["ruta","Ruta"],["cartas","Cartas"]];
+  $("#snav").innerHTML=tab==="pubs"&&open?s.map(x=>`<button class="${sub===x[0]?"on":""}" data-s="${x[0]}">${x[1]}</button>`).join(""):"";
+  $("#snav").querySelectorAll("button").forEach(b=>b.onclick=()=>{sub=b.dataset.s;draw()});
+}
+const AGENDA=[
+{d:"Viernes 18 de diciembre",s:"Llegada, bingo y fiesta",i:[
+{t:"~19:00",n:"Llegada a Madrid",x:"Directos al Airbnb a dejar el equipaje."},
+{t:"~19:30",n:"Airbnb",x:"Calle de los Algodonales, 2. Instalarse y prepararse para la noche.",q:"Calle de los Algodonales 2, Madrid"},
+{t:"~20:30",n:"Salida del Airbnb",x:"Todos listos y con el DNI en el bolsillo."},
+{t:"~20:45",n:"Tomar algo",x:"Castellana 113 Lounge & Bar. Algo rápido, sin alargarse.",q:"Castellana 113 Lounge & Bar Madrid"},
+{t:"~21:30",n:"Bingo Canoe",x:"Paseo de la Castellana, 93. A financiar el finde, con presupuesto cerrado antes de entrar.",q:"Bingo Canoe Paseo de la Castellana 93 Madrid"},
+{t:"~22:15",n:"Cena en el Bernabéu Market",x:"Puerta 54. Sin reserva: que alguien vaya por delante a coger mesa y pedid antes de las 23:00.",q:"Bernabéu Market Madrid"},
+{t:"~23:45",n:"The Irish Rover",x:"Avenida de Brasil. Fiesta hasta el cierre.",q:"The Irish Rover Avenida de Brasil Madrid"}
+]},
+{d:"Sábado 19 de diciembre",s:"Comida y 12 Pubs",i:[
+{t:"14:30",n:"Comida en Hundred",x:"Calle de Eloy Gonzalo. Mesa reservada.",q:"Hundred restaurante Calle de Eloy Gonzalo Madrid"},
+{t:"~16:30",n:"Arranca el 12 Pubs of Madrid",x:"Bares, ruta y cartas en la pestaña 12 Pubs, que se desbloquea el 17 de diciembre."},
+{t:"~22:00",n:"Cena",x:"Mesa reservada. Fin de la ruta."}
+]}];
+const LLEVAR=["DNI para el bingo (todos).","Jersey o gorro navideño para el sábado.","Batería externa para el móvil.","Algo de efectivo para el bingo."];
+function agenda(){
+  let h=`<p class="note">Las horas son aproximadas.</p>`;
+  h+=AGENDA.map(d=>`<section class="day"><h2 class="display">${esc(d.d)}</h2><p class="note">${esc(d.s)}</p><ol class="tl">${d.i.map(i=>`<li><span class="tm">${esc(i.t)}</span><div><h3>${esc(i.n)}</h3><p>${esc(i.x)}</p>${i.q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.q)}" target="_blank" rel="noopener">Cómo llegar</a>`:""}</div></li>`).join("")}</ol></section>`).join("");
+  h+=`<details class="panel" open><summary>Qué llevar</summary><ul>${LLEVAR.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></details>`;
+  $("#v").innerHTML=h;
 }
 function bares(){
   const n=BARES.filter((_,i)=>visit[i]).length;
@@ -187,7 +231,18 @@ function cartas(){
   $("#v").querySelectorAll(".flip").forEach(f=>f.onclick=()=>{flipped[f.dataset.k]=!flipped[f.dataset.k];f.classList.toggle("f")});
   $("#v").querySelectorAll("[data-r]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(confirm("¿Canjear esta carta? No se puede deshacer.")){us[b.dataset.r]=true;sv(usedKey(sess),us);draw()}});
 }
-function draw(){nav();({bares,ruta,cartas})[tab]();window.scrollTo({top:0})}
+const OPEN_AT=new Date("2026-12-17T00:00:00+01:00"); // 17 dic, 00:00 hora de Madrid
+let tick=null;
+const isLocked=()=>Date.now()<OPEN_AT&&!location.hash.includes("prueba");
+function lock(){
+  $("#v").innerHTML=`<div class="panel lockbox"><p class="display" style="font-size:1.8rem;margin:0 0 4px;color:var(--gold)">Aún está cerrado</p><p class="note">El 12 Pubs (bares, ruta y cartas) se abre el 17 de diciembre. La agenda del finde ya está disponible.</p><div class="cd" id="cd"></div></div>`;
+  const u=()=>{if(!$("#cd")){clearInterval(tick);return}const s=Math.floor((OPEN_AT-Date.now())/1000);
+    if(s<=0){clearInterval(tick);draw();return}
+    const v=[[Math.floor(s/86400),"días"],[Math.floor(s%86400/3600),"horas"],[Math.floor(s%3600/60),"min"],[s%60,"seg"]];
+    $("#cd").innerHTML=v.map(x=>`<div><b>${String(x[0]).padStart(2,"0")}</b><span>${x[1]}</span></div>`).join("")};
+  u();clearInterval(tick);tick=setInterval(u,1000);
+}
+function draw(){nav();if(tab==="agenda")agenda();else if(isLocked())lock();else({bares,ruta,cartas})[sub]();window.scrollTo({top:0})}
 /* ===== decoración ===== */
 $("#lights").innerHTML="<i></i>".repeat(Math.max(10,Math.floor(innerWidth/38)));
 (function snow(){
