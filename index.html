@@ -97,6 +97,23 @@ select,input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--l
 .tl h3{margin:0;font:700 1.3rem/1.3 "Cormorant Garamond",Georgia,serif}
 .tl p{margin:2px 0 4px;color:#e8dcc0;font-size:.93rem}
 .tl a{color:var(--gold);font-size:.88rem;font-weight:700}
+.sello{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:.9rem;color:#f3e6c4}
+.sello .btn{flex:none}
+.btn.done{background:var(--gold);color:var(--ink)}
+.addrow{display:flex;gap:10px}
+.addrow select{flex:1;min-width:0}
+.rk{list-style:none;margin:0;padding:0}
+.rk li{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.rk .pos{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font:700 1.3rem "Cormorant Garamond",Georgia,serif}
+.rk .p1 .pos{background:var(--gold);color:var(--ink)}
+.rk .p2 .pos{background:#c9d1d3;border-color:#c9d1d3;color:var(--ink)}
+.rk .p3 .pos{background:#c58a55;border-color:#c58a55;color:var(--ink)}
+.rk .nm{flex:1;min-width:0}
+.rk .nm b{display:block;font:700 1.15rem/1.2 "Cormorant Garamond",Georgia,serif}
+.rk small{color:var(--mut)}
+.rk .ctl{display:flex;gap:4px}
+.rk .ctl button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);cursor:pointer;font-size:.8rem}
+.rk .ctl button:disabled{opacity:.3;cursor:default}
 footer{text-align:center;color:var(--mut);font-size:.82rem;margin-top:30px}
 @media (prefers-reduced-motion:reduce){.lights i{animation:none}.in,.prog i{transition:none}header{animation:none}}
 </style>
@@ -166,7 +183,7 @@ const rng=a=>()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul
 const shuf=(n,r)=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const PM=shuf(MIS.length,rng(SEED)),PC=shuf(COM.length,rng(SEED+1));
 /* ===== estado ===== */
-let tab="agenda",sub="bares",flipped={},visit=ld("vini-visit",[]),sess=ld("vini-sess",null);
+let tab="agenda",sub="bares",flipped={},visit=ld("vini-visit",[]),sello=ld("vini-sello",[]),rank=ld("vini-rank",[]),sess=ld("vini-sess",null);
 const usedKey=u=>"vini-used-"+u;
 /* ===== vistas ===== */
 function nav(){
@@ -174,7 +191,7 @@ function nav(){
   const t=[["agenda","Agenda"],["pubs",open?"12 Pubs":"12 Pubs · 17 dic"]];
   $("#nav").innerHTML=t.map(x=>`<button class="${tab===x[0]?"on":""}" data-t="${x[0]}">${x[1]}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
-  const s=[["bares","Bares"],["ruta","Ruta"],["cartas","Cartas"]];
+  const s=[["bares","Bares"],["ruta","Ruta"],["ranking","Ranking"],["cartas","Cartas"]];
   $("#snav").innerHTML=tab==="pubs"&&open?s.map(x=>`<button class="${sub===x[0]?"on":""}" data-s="${x[0]}">${x[1]}</button>`).join(""):"";
   $("#snav").querySelectorAll("button").forEach(b=>b.onclick=()=>{sub=b.dataset.s;draw()});
 }
@@ -201,18 +218,30 @@ function agenda(){
   $("#v").innerHTML=h;
 }
 function bares(){
-  const n=BARES.filter((_,i)=>visit[i]).length;
-  let h=`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${BARES.length}" aria-valuenow="${n}"><i style="width:${n/BARES.length*100}%"></i></div><p class="count">${n} de ${BARES.length} pubs visitados</p>`;
+  const n=BARES.filter((_,i)=>visit[i]).length,ns=BARES.filter((_,i)=>sello[i]).length;
+  let h=`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${BARES.length}" aria-valuenow="${n}"><i style="width:${n/BARES.length*100}%"></i></div><p class="count">${n} de ${BARES.length} pubs visitados · ${ns} sellos</p>`;
   h+=`<details class="panel"><summary>Reglas generales del día</summary><ul>${GEN.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></details>`;
   h+=BARES.map((b,i)=>{
     const ok=!!visit[i],show=ok||!REVEAL_RULES;
-    return `<article class="bar ${ok?"ok":""}"><div class="orb">${ok?"✓":i+1}</div><h3>${esc(b.n)}</h3><p class="zone">${esc(b.z)}</p>${show?`<div class="rule"><span class="lbl">Regla de este bar</span>${esc(b.r)}</div>`:`<div class="rule lock">Regla sin desvelar: se descubre al llegar.</div>`}<button class="btn ${ok?"on":""}" data-i="${i}">${ok?"Visitado · deshacer":"Hemos llegado"}</button></article>`}).join("");
+    return `<article class="bar ${ok?"ok":""}"><div class="orb">${ok?"✓":i+1}</div><h3>${esc(b.n)}</h3><p class="zone">${esc(b.z)}</p>${show?`<div class="rule"><span class="lbl">Regla de este bar</span>${esc(b.r)}</div>`:`<div class="rule lock">Regla sin desvelar: se descubre al llegar.</div>`}<div class="sello"><span><b>Sello del bar:</b> hacéos una foto en este bar.</span><button class="btn sm ${sello[i]?"done":"ghost"}" data-f="${i}">${sello[i]?"Foto hecha ✓":"Foto hecha"}</button></div><button class="btn ${ok?"on":""}" data-i="${i}">${ok?"Visitado · deshacer":"Hemos llegado"}</button></article>`}).join("");
   $("#v").innerHTML=h;
-  $("#v").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;visit[i]=!visit[i];sv("vini-visit",visit);draw()});
+  $("#v").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;visit[i]=!visit[i];sv("vini-visit",visit);draw(true)});
+  $("#v").querySelectorAll("button[data-f]").forEach(b=>b.onclick=()=>{const i=+b.dataset.f;sello[i]=!sello[i];sv("vini-sello",sello);draw(true)});
 }
 function ruta(){
   $("#v").innerHTML=`<div class="mapframe"><img id="mi" alt="Mapa de la ruta con los 12 pubs" src="${esc(MAP_IMAGE)}"><div class="ph" id="ph" hidden><div><b class="display" style="font-size:1.6rem">Aquí irá el mapa</b><br>Sube la imagen como <code>${esc(MAP_IMAGE)}</code> a la misma carpeta que este archivo.</div></div></div><p class="note">Es solo una imagen, sin GPS y sin “estás aquí”. Tocará orientarse.</p>`;
   const im=$("#mi");im.onerror=()=>{im.hidden=true;$("#ph").hidden=false};
+}
+function ranking(){
+  const av=BARES.map((_,i)=>i).filter(i=>visit[i]&&!rank.includes(i));
+  let h=`<h2 class="display" style="margin:0 0 4px;font-size:2rem;color:var(--gold)">Ranking de bares</h2><p class="note">Añadid los bares según los vayáis visitando y subidlos o bajadlos hasta formar el ranking final.</p>`;
+  h+=`<div class="panel">`+(av.length?`<label for="ra" style="margin-top:0">Añadir un bar visitado</label><div class="addrow"><select id="ra">${av.map(i=>`<option value="${i}">${esc(BARES[i].n)}</option>`).join("")}</select><button class="btn sm" id="rb">Añadir</button></div>`:`<p class="note" style="margin:0">${visit.some(Boolean)?"Ya están todos los bares visitados en el ranking.":"Marca algún bar como visitado en la pestaña Bares para poder añadirlo."}</p>`)+`</div>`;
+  h+=rank.length?`<ol class="rk">${rank.map((b,p)=>`<li class="${p<3?"p"+(p+1):""}"><span class="pos">${p+1}</span><div class="nm"><b>${esc(BARES[b].n)}</b><small>${esc(BARES[b].z)}</small></div><div class="ctl"><button data-m="${p}" data-d="-1" aria-label="Subir" ${p===0?"disabled":""}>▲</button><button data-m="${p}" data-d="1" aria-label="Bajar" ${p===rank.length-1?"disabled":""}>▼</button><button data-x="${p}" aria-label="Quitar del ranking">✕</button></div></li>`).join("")}</ol>`:`<p class="note">Todavía no hay ningún bar en el ranking.</p>`;
+  $("#v").innerHTML=h;
+  const save=()=>{sv("vini-rank",rank);draw(true)};
+  const rb=$("#rb");if(rb)rb.onclick=()=>{rank.push(+$("#ra").value);save()};
+  $("#v").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const p=+b.dataset.m,q=p+ +b.dataset.d;[rank[p],rank[q]]=[rank[q],rank[p]];save()});
+  $("#v").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{rank.splice(+b.dataset.x,1);save()});
 }
 function cartas(){
   if(!sess){
@@ -242,7 +271,7 @@ function lock(){
     $("#cd").innerHTML=v.map(x=>`<div><b>${String(x[0]).padStart(2,"0")}</b><span>${x[1]}</span></div>`).join("")};
   u();clearInterval(tick);tick=setInterval(u,1000);
 }
-function draw(){nav();if(tab==="agenda")agenda();else if(isLocked())lock();else({bares,ruta,cartas})[sub]();window.scrollTo({top:0})}
+function draw(k){nav();if(tab==="agenda")agenda();else if(isLocked())lock();else({bares,ruta,ranking,cartas})[sub]();if(!k)window.scrollTo({top:0})}
 /* ===== decoración ===== */
 $("#lights").innerHTML="<i></i>".repeat(Math.max(10,Math.floor(innerWidth/38)));
 (function snow(){
