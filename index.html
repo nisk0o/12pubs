@@ -242,10 +242,11 @@ const AGENDA=[
 {n:"19",w:"Sábado",s:"Comida y 12 Pubs",i:[
 {k:"fork",t:"14:30",n:"Comida en Hundred",x:"Calle de Eloy Gonzalo. Mesa reservada.",q:"Hundred restaurante Calle de Eloy Gonzalo Madrid"},
 {k:"flag",t:"~16:30",n:"Arranca el 12 Pubs of Madrid",x:"Bares, ruta, ranking, ruleta y cartas en la pestaña 12 Pubs, que se desbloquea el 17 de diciembre.",hl:1},
-{k:"fork",t:"~22:00",n:"Cena",x:"Mesa reservada. Fin de la ruta."}
+{k:"fork",t:"~22:00",n:"Cena",x:"Mesa reservada. Fin de la ruta."},
+{k:"music",t:"~00:00",n:"Florida Park",x:"Discoteca en el Retiro. Fiesta para cerrar el finde después de la cena.",q:"Florida Park Madrid Retiro"}
 ]}];
 const LLEVAR=["DNI para el bingo (todos).","Jersey o gorro navideño para el sábado.","Algo de efectivo para el bingo."];
-const IC={pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',go:'<path d="M4 12h16M14 6l6 6-6 6"/>',cup:'<path d="M5 6h10v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM15 9h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3M8 10v6M12 10v6"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/>',fork:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 8H17"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
+const IC={pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',go:'<path d="M4 12h16M14 6l6 6-6 6"/>',cup:'<path d="M5 6h10v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM15 9h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3M8 10v6M12 10v6"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/>',fork:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 8H17"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 function agenda(){
   const lk=q=>`<a class="lk" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Cómo llegar</a>`;
