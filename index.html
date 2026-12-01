@@ -87,16 +87,8 @@ select,input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--l
 .cd span{font-size:.8rem;color:var(--mut)}
 #snav{margin:-8px 0 20px;border-radius:14px}
 #snav:empty{display:none}
-#snav button{padding:8px 6px;font-size:.88rem}
+#snav button{padding:8px 2px;font-size:.8rem}
 #snav button.on{background:rgba(217,178,95,.18);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.day h2{margin:22px 0 0;font-size:2rem;color:var(--gold)}
-.tl{list-style:none;margin:14px 0 8px;padding:0 0 0 16px;border-left:1px solid var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:62px 1fr;gap:10px;padding:0 0 22px 4px}
-.tl li::before{content:"";position:absolute;left:-21px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--pine)}
-.tm{font:700 1.15rem/1.5 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
-.tl h3{margin:0;font:700 1.3rem/1.3 "Cormorant Garamond",Georgia,serif}
-.tl p{margin:2px 0 4px;color:#e8dcc0;font-size:.93rem}
-.tl a{color:var(--gold);font-size:.88rem;font-weight:700}
 .sello{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:.9rem;color:#f3e6c4}
 .sello .btn{flex:none}
 .btn.done{background:var(--gold);color:var(--ink)}
@@ -114,6 +106,48 @@ select,input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--l
 .rk .ctl{display:flex;gap:4px}
 .rk .ctl button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);cursor:pointer;font-size:.8rem}
 .rk .ctl button:disabled{opacity:.3;cursor:default}
+.base{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px;margin-bottom:4px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(217,178,95,.16),rgba(0,0,0,.2))}
+.base>div:nth-child(2){flex:1;min-width:160px}
+.base small{display:block;color:var(--mut);font-size:.8rem}
+.base .lk{margin-top:0}
+.ic{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:var(--pine);color:var(--gold)}
+.ic svg{width:19px;height:19px}
+.dayhd{display:flex;align-items:center;gap:16px;margin:30px 0 16px}
+.dn{flex:none;width:68px;padding:8px 0 6px;text-align:center;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(180deg,rgba(217,178,95,.24),rgba(0,0,0,.25))}
+.dn b{display:block;font:700 2.2rem/1 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.dn span{font-size:.78rem;color:var(--cream)}
+.dayhd h2{margin:0;font-size:2.2rem;line-height:1}
+.dayhd p{margin:4px 0 0;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0 0 0 48px;position:relative}
+.tl::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(217,178,95,.12))}
+.tl li{position:relative;margin-bottom:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.tl li .ic{position:absolute;left:-48px;top:10px}
+.tl li.hl{border-color:var(--gold);background:linear-gradient(160deg,rgba(217,178,95,.22),rgba(158,27,43,.2))}
+.tm{display:inline-block;padding:1px 10px;margin-bottom:6px;border-radius:99px;background:rgba(217,178,95,.16);color:var(--gold);font-size:.8rem;font-weight:700}
+.tl h3{margin:0;font:700 1.35rem/1.25 "Cormorant Garamond",Georgia,serif}
+.tl p{margin:4px 0 0;color:#e8dcc0;font-size:.93rem}
+.lk{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-size:.84rem;font-weight:700;text-decoration:none}
+.lk:hover{background:rgba(217,178,95,.14)}
+.pk h3{margin:0;font-size:1.8rem;color:var(--gold)}
+.cl{list-style:none;margin:10px 0 0;padding:0}
+.cl li{position:relative;padding:5px 0 5px 24px}
+.cl li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wheelbox{position:relative;width:min(88vw,340px);aspect-ratio:1;margin:14px auto 22px}
+.wheelbox>*{position:absolute}
+.rim{inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.disc{inset:8.33%;width:83.34%;height:83.34%;transition:transform 5.8s cubic-bezier(.12,.72,.08,1)}
+.hub{left:50%;top:50%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;border:2px solid #6b4a10;background:radial-gradient(circle at 35% 30%,#fff0c2,var(--gold) 45%,var(--gold2));box-shadow:0 3px 10px rgba(0,0,0,.55);color:var(--red2);font-size:1.4rem;z-index:2}
+.ptr{left:50%;top:-3.5%;width:11%;transform:translateX(-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.55));z-index:3}
+.bl{fill:var(--c);filter:drop-shadow(0 0 3px var(--c));animation:tw 2.2s ease-in-out infinite}
+.spinning .bl{animation-duration:.45s}
+.btn.big{display:block;margin:0 auto 18px;padding:15px 38px;font-size:1.05rem;box-shadow:0 0 24px rgba(217,178,95,.35)}
+.btn[disabled]{opacity:.5;cursor:default;box-shadow:none}
+.res{text-align:center;padding:18px;border-radius:16px;border:1px solid var(--gold)}
+.res.s{background:linear-gradient(160deg,rgba(217,178,95,.28),rgba(0,0,0,.2))}
+.res.c{border-color:#c0394a;background:linear-gradient(160deg,rgba(158,27,43,.5),rgba(0,0,0,.2))}
+.res h3{margin:0 0 4px;font:700 1.9rem/1.1 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.res p{margin:0}
 footer{text-align:center;color:var(--mut);font-size:.82rem;margin-top:30px}
 @media (prefers-reduced-motion:reduce){.lights i{animation:none}.in,.prog i{transition:none}header{animation:none}}
 </style>
@@ -153,7 +187,7 @@ const BARES=[
 {n:"Tupperware",z:"Malasaña",r:"Rima obligatoria: todo lo que se diga tiene que rimar."},
 {n:"La Vía Láctea",z:"Malasaña",r:"Palabras prohibidas: “bar” y “cerveza”."}
 ];
-const GEN=["Sello del bar: foto de grupo en cada parada.","Brindis con una palabra navideña distinta cada vez.","Agua entre bares: quien acabe antes, pide una jarra para todos.","Pedido sorpresa: una vez por bar, alguien pide por otro.","Nota del bar: del 1 al 10 en categorías absurdas."];
+const GEN=["Sello del bar: foto de grupo en cada parada.","Brindis con una palabra navideña distinta cada vez.","Agua entre bares: quien acabe antes, pide una jarra para todos.","Pedido sorpresa: una vez por bar, alguien pide por otro.","Nota del bar: del 1 al 10 en categorías absurdas.","Ruleta (opcional): solo se puede girar una vez por persona y bar. De cada 10 casillas, 4 te libran de la cerveza de ese bar y 6 suman un chupito a tu cerveza."];
 const COM=[
 {t:"Salta una regla",d:"Te saltas la regla del bar donde la canjees."},
 {t:"Eres el capitán",d:"Mandas en un bar: decides cuándo salimos."},
@@ -191,30 +225,33 @@ function nav(){
   const t=[["agenda","Agenda"],["pubs",open?"12 Pubs":"12 Pubs · 17 dic"]];
   $("#nav").innerHTML=t.map(x=>`<button class="${tab===x[0]?"on":""}" data-t="${x[0]}">${x[1]}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
-  const s=[["bares","Bares"],["ruta","Ruta"],["ranking","Ranking"],["cartas","Cartas"]];
+  const s=[["bares","Bares"],["ruta","Ruta"],["ranking","Ranking"],["ruleta","Ruleta"],["cartas","Cartas"]];
   $("#snav").innerHTML=tab==="pubs"&&open?s.map(x=>`<button class="${sub===x[0]?"on":""}" data-s="${x[0]}">${x[1]}</button>`).join(""):"";
   $("#snav").querySelectorAll("button").forEach(b=>b.onclick=()=>{sub=b.dataset.s;draw()});
 }
 const AGENDA=[
-{d:"Viernes 18 de diciembre",s:"Llegada, bingo y fiesta",i:[
-{t:"~19:00",n:"Llegada a Madrid",x:"Directos al Airbnb a dejar el equipaje."},
-{t:"~19:30",n:"Airbnb",x:"Calle de los Algodonales, 2. Instalarse y prepararse para la noche.",q:"Calle de los Algodonales 2, Madrid"},
-{t:"~20:30",n:"Salida del Airbnb",x:"Todos listos y con el DNI en el bolsillo."},
-{t:"~20:45",n:"Tomar algo",x:"Cafetería El Espinar, en Cuzco. Algo rápido, sin alargarse.",q:"Cafetería El Espinar Cuzco Madrid"},
-{t:"~21:30",n:"Bingo Canoe",x:"Paseo de la Castellana, 93. A financiar el finde, con presupuesto cerrado antes de entrar.",q:"Bingo Canoe Paseo de la Castellana 93 Madrid"},
-{t:"~22:15",n:"Cena en el Bernabéu Market",x:"Puerta 54. Sin reserva: que alguien vaya por delante a coger mesa y pedid antes de las 23:00.",q:"Bernabéu Market Madrid"},
-{t:"~23:45",n:"The Irish Rover",x:"Avenida de Brasil. Fiesta hasta el cierre.",q:"The Irish Rover Avenida de Brasil Madrid"}
+{n:"18",w:"Viernes",s:"Llegada, bingo y fiesta",i:[
+{k:"pin",t:"~19:00",n:"Llegada a Madrid",x:"Directos al Airbnb a dejar el equipaje."},
+{k:"home",t:"~19:30",n:"Airbnb",x:"Calle de los Algodonales, 2. Instalarse y prepararse para la noche.",q:"Calle de los Algodonales 2, Madrid"},
+{k:"go",t:"~20:30",n:"Salida del Airbnb",x:"Todos listos y con el DNI en el bolsillo."},
+{k:"cup",t:"~20:45",n:"Tomar algo",x:"Cafetería El Espinar, en Cuzco. Algo rápido, sin alargarse.",q:"Cafetería El Espinar Cuzco Madrid"},
+{k:"dice",t:"~21:30",n:"Bingo Canoe",x:"Paseo de la Castellana, 93. A financiar el finde, con presupuesto cerrado antes de entrar.",q:"Bingo Canoe Paseo de la Castellana 93 Madrid"},
+{k:"fork",t:"~22:15",n:"Cena en el Bernabéu Market",x:"Puerta 54. Sin reserva: que alguien vaya por delante a coger mesa y pedid antes de las 23:00.",q:"Bernabéu Market Madrid"},
+{k:"star",t:"~23:45",n:"The Irish Rover",x:"Avenida de Brasil. Fiesta hasta el cierre.",q:"The Irish Rover Avenida de Brasil Madrid"}
 ]},
-{d:"Sábado 19 de diciembre",s:"Comida y 12 Pubs",i:[
-{t:"14:30",n:"Comida en Hundred",x:"Calle de Eloy Gonzalo. Mesa reservada.",q:"Hundred restaurante Calle de Eloy Gonzalo Madrid"},
-{t:"~16:30",n:"Arranca el 12 Pubs of Madrid",x:"Bares, ruta y cartas en la pestaña 12 Pubs, que se desbloquea el 17 de diciembre."},
-{t:"~22:00",n:"Cena",x:"Mesa reservada. Fin de la ruta."}
+{n:"19",w:"Sábado",s:"Comida y 12 Pubs",i:[
+{k:"fork",t:"14:30",n:"Comida en Hundred",x:"Calle de Eloy Gonzalo. Mesa reservada.",q:"Hundred restaurante Calle de Eloy Gonzalo Madrid"},
+{k:"flag",t:"~16:30",n:"Arranca el 12 Pubs of Madrid",x:"Bares, ruta, ranking, ruleta y cartas en la pestaña 12 Pubs, que se desbloquea el 17 de diciembre.",hl:1},
+{k:"fork",t:"~22:00",n:"Cena",x:"Mesa reservada. Fin de la ruta."}
 ]}];
 const LLEVAR=["DNI para el bingo (todos).","Jersey o gorro navideño para el sábado.","Algo de efectivo para el bingo."];
+const IC={pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',go:'<path d="M4 12h16M14 6l6 6-6 6"/>',cup:'<path d="M5 6h10v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM15 9h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3M8 10v6M12 10v6"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/>',fork:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 8H17"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 function agenda(){
-  let h=`<p class="note">Las horas son aproximadas.</p>`;
-  h+=AGENDA.map(d=>`<section class="day"><h2 class="display">${esc(d.d)}</h2><p class="note">${esc(d.s)}</p><ol class="tl">${d.i.map(i=>`<li><span class="tm">${esc(i.t)}</span><div><h3>${esc(i.n)}</h3><p>${esc(i.x)}</p>${i.q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.q)}" target="_blank" rel="noopener">Cómo llegar</a>`:""}</div></li>`).join("")}</ol></section>`).join("");
-  h+=`<details class="panel" open><summary>Qué llevar</summary><ul>${LLEVAR.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></details>`;
+  const lk=q=>`<a class="lk" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Cómo llegar</a>`;
+  let h=`<div class="base"><div class="ic">${ico("home")}</div><div><small>Nuestra base</small><b>Airbnb · Calle de los Algodonales, 2</b></div>${lk("Calle de los Algodonales 2, Madrid")}</div>`;
+  h+=AGENDA.map(d=>`<section class="day"><div class="dayhd"><div class="dn"><b>${d.n}</b><span>Dic</span></div><div><h2 class="display">${esc(d.w)}</h2><p>${esc(d.s)}</p></div></div><ol class="tl">${d.i.map(i=>`<li class="${i.hl?"hl":""}"><div class="ic">${ico(i.k)}</div><span class="tm">${esc(i.t)}</span><h3>${esc(i.n)}</h3><p>${esc(i.x)}</p>${i.q?lk(i.q):""}</li>`).join("")}</ol></section>`).join("");
+  h+=`<section class="panel pk"><h3 class="display">Qué llevar</h3><ul class="cl">${LLEVAR.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></section><p class="note">Las horas son aproximadas.</p>`;
   $("#v").innerHTML=h;
 }
 function bares(){
@@ -242,6 +279,52 @@ function ranking(){
   const rb=$("#rb");if(rb)rb.onclick=()=>{rank.push(+$("#ra").value);save()};
   $("#v").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const p=+b.dataset.m,q=p+ +b.dataset.d;[rank[p],rank[q]]=[rank[q],rank[p]];save()});
   $("#v").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{rank.splice(+b.dataset.x,1);save()});
+}
+const SEGS=["S","C","C","S","C","S","C","C","S","C"]; // S: te libras de la cerveza (4 de 10) · C: cerveza + chupito (6 de 10)
+let spins=ld("vini-spins",{}),rot=0,spinning=false,wname=null,wbar=null;
+function wheelHtml(){
+  const N=SEGS.length,A=360/N,cx=150,cy=150,R=146,rd=d=>d*Math.PI/180;
+  let g="";
+  SEGS.forEach((s,i)=>{
+    const a0=rd(i*A-90),a1=rd((i+1)*A-90),m=i*A+A/2,sk=s==="S";
+    g+=`<path d="M${cx} ${cy}L${(cx+R*Math.cos(a0)).toFixed(2)} ${(cy+R*Math.sin(a0)).toFixed(2)}A${R} ${R} 0 0 1 ${(cx+R*Math.cos(a1)).toFixed(2)} ${(cy+R*Math.sin(a1)).toFixed(2)}Z" fill="url(#${sk?"gS":"gC"})" stroke="#e0b44c" stroke-width="1.2"/>`;
+    g+=`<g transform="rotate(${m} ${cx} ${cy})"><text x="${cx}" y="${cy-36}" transform="rotate(-90 ${cx} ${cy-36})" dominant-baseline="middle" font-family="DM Sans,system-ui,sans-serif" font-weight="700" font-size="14" fill="${sk?"#2a1a05":"#fff0d0"}">${sk?"Sin cerveza":"+ Chupito"}</text><circle cx="${cx}" cy="${cy-132}" r="3.2" fill="${sk?"#7a5410":"#e0b44c"}"/></g>`;
+  });
+  const gr=(id,a,b)=>`<radialGradient id="${id}" cx="150" cy="150" r="146" gradientUnits="userSpaceOnUse"><stop offset=".12" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  const cols=["#e8465a","#fff1c9","#5fcf8e","#f0c35c"];
+  let b="";
+  for(let k=0;k<20;k++){const a=rd(k*18);b+=`<circle class="bl" cx="${(180+165.5*Math.sin(a)).toFixed(1)}" cy="${(180-165.5*Math.cos(a)).toFixed(1)}" r="5.2" style="--c:${cols[k%4]};animation-delay:${(k*.11).toFixed(2)}s"/>`}
+  return `<svg class="rim" viewBox="0 0 360 360" aria-hidden="true"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".5" stop-color="#d9b25f"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><circle cx="180" cy="180" r="178" fill="url(#gR)"/><circle cx="180" cy="180" r="153" fill="#0b1f18" stroke="#6b4a10" stroke-width="2"/>${b}</svg>`
+   +`<svg class="disc" id="disc" viewBox="0 0 300 300" style="transform:rotate(${rot}deg)" role="img" aria-label="Ruleta"><defs>${gr("gS","#d4a640","#f4dc92")}${gr("gC","#74101d","#b92a3c")}</defs>${g}</svg>`
+   +`<div class="hub">✦</div><svg class="ptr" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 50L4 15A17 17 0 1 1 36 15Z" fill="#e0b44c" stroke="#6b4a10" stroke-width="2"/><circle cx="20" cy="16" r="6" fill="#74101d"/></svg>`;
+}
+function ruleta(){
+  const vis=BARES.map((_,i)=>i).filter(i=>visit[i]);
+  if(wname===null)wname=USERS.some(u=>u.n===sess)?sess:USERS[0].n;
+  if(wbar===null||!vis.includes(wbar))wbar=vis.length?vis[vis.length-1]:null;
+  const key=wbar+"|"+wname,got=wbar===null?null:spins[key],can=wbar!==null&&!got&&!spinning,dis=spinning?"disabled":"";
+  let h=`<h2 class="display" style="margin:0 0 4px;font-size:2rem;color:var(--gold)">La ruleta</h2><p class="note">Opcional. Una sola vez por persona y por bar. 4 de cada 10 casillas te libran de la cerveza; las otras 6 suman un chupito a tu cerveza.</p>`;
+  h+=`<div class="panel"><div class="pair"><div><label for="wn" style="margin-top:0">Quién gira</label><select id="wn" ${dis}>${USERS.map(u=>`<option ${u.n===wname?"selected":""}>${esc(u.n)}</option>`).join("")}</select></div><div><label for="wb" style="margin-top:0">En qué bar</label><select id="wb" ${vis.length&&!spinning?"":"disabled"}>${vis.length?vis.map(i=>`<option value="${i}" ${i===wbar?"selected":""}>${esc(BARES[i].n)}</option>`).join(""):"<option>Ninguno aún</option>"}</select></div></div>${vis.length?"":`<p class="note" style="margin:10px 0 0">Marca un bar como visitado en la pestaña Bares para poder girar.</p>`}</div>`;
+  h+=`<div class="wheelbox ${spinning?"spinning":""}" id="whl">${wheelHtml()}</div>`;
+  h+=`<button class="btn big" id="spin" ${can?"":"disabled"}>${spinning?"Girando…":got?"Ya has girado en este bar":"Girar la ruleta"}</button>`;
+  if(got){const s=got.r==="S";h+=`<div class="res ${s?"s":"c"}"><h3>${s?"Te libras de la cerveza":"Cerveza + chupito"}</h3><p>${esc(wname)} en ${esc(BARES[wbar].n)}: ${s?"hoy te saltas la cerveza que te tocaba en este bar.":"además de la cerveza que te corresponde, suma un chupito en este bar. ¡Salud!"}</p></div>`}
+  const mine=Object.keys(spins).filter(k=>k.split("|")[1]===wname);
+  if(mine.length)h+=`<div class="panel" style="margin-top:14px"><b>Giros de ${esc(wname)}</b><ul class="cl">${mine.map(k=>`<li>${esc(BARES[+k.split("|")[0]].n)}: ${spins[k].r==="S"?"sin cerveza":"cerveza + chupito"}</li>`).join("")}</ul></div>`;
+  $("#v").innerHTML=h;
+  $("#wn").onchange=e=>{wname=e.target.value;draw(true)};
+  $("#wb").onchange=e=>{wbar=+e.target.value;draw(true)};
+  $("#spin").onclick=()=>{
+    if(!can)return;
+    spinning=true;
+    const N=SEGS.length,A=360/N;
+    let idx;try{const u=new Uint32Array(1);crypto.getRandomValues(u);idx=u[0]%N}catch(e){idx=Math.floor(Math.random()*N)}
+    const jit=(Math.random()-.5)*(A-10),target=((360-(idx*A+A/2+jit))%360+360)%360,cur=((rot%360)+360)%360;
+    rot+=360*(5+Math.floor(Math.random()*3))+((target-cur+360)%360);
+    const d=$("#disc");$("#whl").classList.add("spinning");$("#spin").disabled=true;$("#spin").textContent="Girando…";
+    d.style.transform=`rotate(${rot}deg)`;
+    const fin=()=>{if(!spinning)return;spinning=false;spins[key]={r:SEGS[idx]};sv("vini-spins",spins);draw(true)};
+    d.addEventListener("transitionend",fin,{once:true});setTimeout(fin,6300);
+  };
 }
 function cartas(){
   if(!sess){
@@ -271,7 +354,7 @@ function lock(){
     $("#cd").innerHTML=v.map(x=>`<div><b>${String(x[0]).padStart(2,"0")}</b><span>${x[1]}</span></div>`).join("")};
   u();clearInterval(tick);tick=setInterval(u,1000);
 }
-function draw(k){nav();if(tab==="agenda")agenda();else if(isLocked())lock();else({bares,ruta,ranking,cartas})[sub]();if(!k)window.scrollTo({top:0})}
+function draw(k){nav();if(tab==="agenda")agenda();else if(isLocked())lock();else({bares,ruta,ranking,ruleta,cartas})[sub]();if(!k)window.scrollTo({top:0})}
 /* ===== decoración ===== */
 $("#lights").innerHTML="<i></i>".repeat(Math.max(10,Math.floor(innerWidth/38)));
 (function snow(){
